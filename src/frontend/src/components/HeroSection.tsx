@@ -31,7 +31,7 @@ export default function HeroSection({ profile }: HeroSectionProps) {
   const counterRef = useRef(0);
 
   const displayBalance =
-    localBalance ?? (profile ? Number(profile.balance) : 4128);
+    localBalance ?? (profile ? Number(profile.balance) / 1_000_000 : 4.13);
   const tapMultiplier = profile ? Number(profile.tapMultiplierLevel) + 1 : 1;
 
   const formatINR = (n: number) =>
@@ -58,11 +58,7 @@ export default function HeroSection({ profile }: HeroSectionProps) {
       setIsTapping(true);
       setTimeout(() => setIsTapping(false), 150);
 
-      tapMutation.mutate(undefined, {
-        onSuccess: (newBalance) => {
-          setLocalBalance(Number(newBalance));
-        },
-      });
+      tapMutation.mutate();
     },
     [displayBalance, tapMultiplier, tapMutation],
   );

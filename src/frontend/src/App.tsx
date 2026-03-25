@@ -5,11 +5,12 @@ import HeroSection from "./components/HeroSection";
 import LeaderboardSection from "./components/LeaderboardSection";
 import Navbar from "./components/Navbar";
 import UpgradesSection from "./components/UpgradesSection";
+import WithdrawalSection from "./components/WithdrawalSection";
 import { useGetProfile } from "./hooks/useQueries";
 
 export default function App() {
   const { data: profile } = useGetProfile();
-  const balance = profile ? Number(profile.balance) : 4128;
+  const balance = profile ? Number(profile.balance) / 1_000_000 : 4.13;
 
   return (
     <div
@@ -25,6 +26,7 @@ export default function App() {
         <HeroSection profile={profile} />
         <AutoMiningCard profile={profile} />
         <UpgradesSection profile={profile} />
+        <WithdrawalSection profile={profile} />
         <LeaderboardSection />
       </main>
       <Footer />
