@@ -10,7 +10,7 @@ import { useGetProfile } from "./hooks/useQueries";
 
 export default function App() {
   const { data: profile } = useGetProfile();
-  const balance = profile ? Number(profile.balance) / 1_000_000 : 4.13;
+  const balance = profile ? Number(profile.balance) / 1_000_000 : 0;
 
   return (
     <div

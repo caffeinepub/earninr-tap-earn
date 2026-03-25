@@ -1,12 +1,12 @@
-import Map "mo:core/Map";
-import Nat "mo:core/Nat";
-import Principal "mo:core/Principal";
-import Runtime "mo:core/Runtime";
-import Time "mo:core/Time";
-import Order "mo:core/Order";
 import Array "mo:core/Array";
 import Int "mo:core/Int";
 import Iter "mo:core/Iter";
+import Map "mo:core/Map";
+import Nat "mo:core/Nat";
+import Order "mo:core/Order";
+import Principal "mo:core/Principal";
+import Runtime "mo:core/Runtime";
+import Time "mo:core/Time";
 
 actor {
   type UserProfile = {
@@ -18,12 +18,19 @@ actor {
   };
 
   module UserProfile {
-    public func compare(profile1 : UserProfile, profile2 : UserProfile) : Order.Order {
-      Nat.compare(profile2.balance, profile1.balance);
+    func compareByBalance(p1 : UserProfile, p2 : UserProfile) : Order.Order {
+      Nat.compare(p2.balance, p1.balance);
+    };
+    public func compare(p1 : UserProfile, p2 : UserProfile) : Order.Order {
+      compareByBalance(p1, p2);
     };
   };
 
   let profiles = Map.empty<Principal, UserProfile>();
+
+  public query ({ caller }) func getProfile() : async UserProfile {
+    getOrCreateProfileInternal(caller);
+  };
 
   func getOrCreateProfileInternal(user : Principal) : UserProfile {
     switch (profiles.get(user)) {
@@ -40,10 +47,6 @@ actor {
       };
       case (?profile) { profile };
     };
-  };
-
-  public query ({ caller }) func getProfile() : async UserProfile {
-    getOrCreateProfileInternal(caller);
   };
 
   public shared ({ caller }) func tap() : async Nat {
@@ -87,8 +90,8 @@ actor {
   public query ({ caller }) func getLeaderboard() : async [UserProfile] {
     let profileArray = profiles.values().toArray();
     let sortedProfiles = profileArray.sort();
-    let toNat = func(i : Int) : Nat { i.toNat() };
     let limit = Int.min(10, sortedProfiles.size());
+    let toNat = func(i : Int) : Nat { i.toNat() };
     let topImmutable = sortedProfiles.sliceToArray(0, limit);
     let top = toNat(limit);
     topImmutable.sliceToArray(0, toNat(top));

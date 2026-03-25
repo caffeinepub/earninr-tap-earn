@@ -11,7 +11,7 @@ export function useGetProfile() {
       return actor.getProfile();
     },
     enabled: !!actor && !isFetching,
-    refetchInterval: 30000,
+    refetchInterval: 5000,
   });
 }
 

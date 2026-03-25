@@ -19,6 +19,7 @@ import {
   ClockIcon,
   IndianRupee,
   Landmark,
+  Loader2,
   RefreshCw,
   ShieldCheck,
   Zap,
@@ -26,6 +27,8 @@ import {
 import { motion } from "motion/react";
 import { useState } from "react";
 import type { UserProfile } from "../backend.d";
+import { useInternetIdentity } from "../hooks/useInternetIdentity";
+import { useGetProfile } from "../hooks/useQueries";
 
 interface Props {
   profile?: UserProfile;
@@ -81,7 +84,11 @@ function loadHistory(): WithdrawalHistory[] {
 }
 
 export default function WithdrawalSection({ profile }: Props) {
-  const balanceINR = profile ? Number(profile.balance) / 1_000_000 : 0;
+  const { identity } = useInternetIdentity();
+  const isLoggedIn = !!identity && !identity.getPrincipal().isAnonymous();
+  const { data: profileData, isLoading } = useGetProfile();
+
+  const balanceINR = profileData ? Number(profileData.balance) / 1_000_000 : 0;
 
   const [form, setForm] = useState<FormState>(emptyForm);
   const [errors, setErrors] = useState<Partial<FormState>>({});
@@ -157,6 +164,52 @@ export default function WithdrawalSection({ profile }: Props) {
     setDialogOpen(false);
     setForm(emptyForm);
   }
+
+  function renderBalance() {
+    if (!isLoggedIn) {
+      return (
+        <span
+          className="text-sm font-semibold"
+          style={{ color: "oklch(0.55 0.025 155)" }}
+        >
+          Login to view
+        </span>
+      );
+    }
+    if (isLoading) {
+      return (
+        <span
+          className="flex items-center gap-1.5"
+          style={{ color: "oklch(0.68 0.03 155)" }}
+        >
+          <Loader2 size={14} className="animate-spin" />
+          <span className="text-sm">Loading...</span>
+        </span>
+      );
+    }
+    return (
+      <span
+        className="text-2xl font-black"
+        style={{ color: "oklch(0.82 0.15 85)" }}
+        data-ocid="withdrawal.panel"
+      >
+        ₹{formatINR(balanceINR)}
+      </span>
+    );
+  }
+
+  function renderBalanceHint() {
+    if (!isLoggedIn) {
+      return "Minimum ₹100 · Login to view balance";
+    }
+    if (isLoading) {
+      return "Minimum ₹100 · Loading balance...";
+    }
+    return `Minimum ₹100 · Available ₹${formatINR(balanceINR)}`;
+  }
+
+  // profile prop is kept for potential future use but we use profileData internally
+  void profile;
 
   return (
     <section id="withdrawal" className="py-16 px-4">
@@ -328,13 +381,7 @@ export default function WithdrawalSection({ profile }: Props) {
                         Instant
                       </span>
                     </div>
-                    <span
-                      className="text-2xl font-black"
-                      style={{ color: "oklch(0.82 0.15 85)" }}
-                      data-ocid="withdrawal.panel"
-                    >
-                      ₹{formatINR(balanceINR)}
-                    </span>
+                    {renderBalance()}
                   </div>
                 </CardContent>
               </Card>
@@ -579,7 +626,7 @@ export default function WithdrawalSection({ profile }: Props) {
                         className="text-xs"
                         style={{ color: "oklch(0.55 0.025 155)" }}
                       >
-                        Minimum ₹100 · Available ₹{formatINR(balanceINR)}
+                        {renderBalanceHint()}
                       </p>
                     </div>
 
