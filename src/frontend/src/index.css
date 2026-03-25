@@ -1,0 +1,244 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0.12 0.015 160;
+    --foreground: 0.94 0.01 150;
+    --card: 0.16 0.022 160;
+    --card-foreground: 0.94 0.01 150;
+    --popover: 0.16 0.022 160;
+    --popover-foreground: 0.94 0.01 150;
+    --primary: 0.82 0.15 85;
+    --primary-foreground: 0.12 0.015 160;
+    --secondary: 0.78 0.2 145;
+    --secondary-foreground: 0.12 0.015 160;
+    --muted: 0.22 0.018 160;
+    --muted-foreground: 0.68 0.03 155;
+    --accent: 0.82 0.15 85;
+    --accent-foreground: 0.12 0.015 160;
+    --destructive: 0.55 0.22 27;
+    --destructive-foreground: 0.94 0.01 150;
+    --border: 0.28 0.025 160;
+    --input: 0.22 0.018 160;
+    --ring: 0.82 0.15 85;
+    --radius: 0.75rem;
+  }
+
+  * {
+    border-color: oklch(var(--border));
+  }
+
+  body {
+    background-color: oklch(var(--background));
+    color: oklch(var(--foreground));
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .gold-glow {
+    box-shadow: 0 0 20px oklch(0.82 0.15 85 / 0.5), 0 0 60px
+      oklch(0.82 0.15 85 / 0.2), inset 0 1px 0 oklch(0.95 0.1 85 / 0.3);
+  }
+
+  .green-glow {
+    box-shadow: 0 0 20px oklch(0.78 0.2 145 / 0.5), 0 0 60px
+      oklch(0.78 0.2 145 / 0.2);
+  }
+
+  .card-glow {
+    box-shadow: 0 0 0 1px oklch(0.82 0.15 85 / 0.15), 0 4px 24px
+      oklch(0 0 0 / 0.4), inset 0 1px 0 oklch(0.82 0.15 85 / 0.08);
+  }
+
+  .green-card-glow {
+    box-shadow: 0 0 0 1px oklch(0.78 0.2 145 / 0.2), 0 4px 24px
+      oklch(0 0 0 / 0.4), inset 0 1px 0 oklch(0.78 0.2 145 / 0.1);
+  }
+
+  .text-gold {
+    color: oklch(0.82 0.15 85);
+  }
+
+  .text-green {
+    color: oklch(0.78 0.2 145);
+  }
+
+  .bg-card-surface {
+    background-color: oklch(0.16 0.022 160);
+  }
+
+  .bg-card-surface-2 {
+    background-color: oklch(0.19 0.022 160);
+  }
+
+  .border-gold {
+    border-color: oklch(0.82 0.15 85 / 0.3);
+  }
+
+  .border-green {
+    border-color: oklch(0.78 0.2 145 / 0.3);
+  }
+}
+
+/* Tap button glow animation */
+@keyframes tapPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 30px oklch(0.82 0.15 85 / 0.6), 0 0 80px
+      oklch(0.82 0.15 85 / 0.3), 0 0 120px oklch(0.78 0.2 145 / 0.2), inset 0
+      2px 0 oklch(0.95 0.1 85 / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 50px oklch(0.82 0.15 85 / 0.8), 0 0 100px
+      oklch(0.82 0.15 85 / 0.4), 0 0 160px oklch(0.78 0.2 145 / 0.3), inset 0
+      2px 0 oklch(0.95 0.1 85 / 0.5);
+  }
+}
+
+@keyframes tapScale {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.93);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-80px) scale(1.2);
+  }
+}
+
+@keyframes coinFloat {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-18px) rotate(180deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0px) rotate(360deg);
+    opacity: 0.7;
+  }
+}
+
+@keyframes progressStripe {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 40px 0;
+  }
+}
+
+@keyframes numberPop {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes bgVignette {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.tap-btn-anim {
+  animation: tapPulse 2.5s ease-in-out infinite;
+}
+
+.tap-btn-anim:active {
+  animation: tapScale 0.15s ease-out forwards;
+}
+
+.float-up {
+  animation: floatUp 0.9s ease-out forwards;
+  pointer-events: none;
+  position: absolute;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: oklch(0.82 0.15 85);
+  text-shadow: 0 0 12px oklch(0.82 0.15 85 / 0.8);
+  z-index: 50;
+}
+
+.coin-orbit {
+  animation: coinFloat var(--dur, 2s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.progress-bar-striped {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    oklch(0.78 0.2 145 / 0.15) 0,
+    oklch(0.78 0.2 145 / 0.15) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  background-size: 40px 100%;
+  animation: progressStripe 1.2s linear infinite;
+}
+
+.gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    oklch(0.82 0.15 85) 0%,
+    oklch(0.92 0.12 80) 40%,
+    oklch(0.95 0.08 75) 50%,
+    oklch(0.92 0.12 80) 60%,
+    oklch(0.82 0.15 85) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+.number-pop {
+  animation: numberPop 0.25s ease-out;
+}
